@@ -29,6 +29,11 @@
           run: echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37.0"
         - name: Build
           run: ./gradlew assembleRelease --stacktrace
-  
-
-  
+        - name: Upload APK
+          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          with:
+            name: larpery-release-apk
+            path: Android/src/app/build/outputs/apk/release/*.apk
+            if-no-files-found: error
+            retention-days: 14
+            
