@@ -236,10 +236,10 @@ jobs:
               --project="$DDP_PROJECT" --bucket-name="$DDP_BUCKET" --device="$chunk" \
               --target-app="gs://$DDP_BUCKET/ci/$RUN_ID/app-debug.apk" \
               --test="gs://$DDP_BUCKET/ci/$RUN_ID/app-debug-androidTest.apk" \
-              --test-targets=class=com.google.ai.edge.gallery.ddp.LlmBenchmarkTest \
+              --test-targets=class=com.larpery.app.ddp.LlmBenchmarkTest \
               --other-files-to-push="gs://$DDP_BUCKET/models/$MODEL_FILE=/data/local/tmp/model.litertlm" \
               --additional-test-options="modelPath=/data/local/tmp/model.litertlm,modelName=$MODEL_NAME,accelerators=$ACCELERATORS,prefillTokens=256,decodeTokens=256,runs=3,minRamGb=$MIN_RAM" \
-              --paths-to-pull=/sdcard/Android/data/com.google.aiedge.gallery/files/ddp-bench \
+              --paths-to-pull=/sdcard/Android/data/com.larpery.app/files/ddp-bench \
               --instrumentation-timeout=20m --video=on-failure 2>&1 | tee submit.log
             session=$(grep -o 'session-[0-9a-f-]\{36\}' submit.log | head -1 || true)
             [[ -n $session ]] || { echo "::error::No session id in the submit output"; exit 1; }

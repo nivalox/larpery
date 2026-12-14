@@ -1,5 +1,5 @@
 <!-- omit from toc -->
-# AI Edge Gallery Agent Skills
+# Larpery Agent Skills
 
 <!-- omit from toc -->
 ## Table of contents
@@ -29,7 +29,7 @@
 ## Introduction
 
 An Agent Skill is a modular set of capabilities that extends the functional reach of a
-Large Language Model (LLM) within the AI Edge Gallery app. By giving the LLM new
+Large Language Model (LLM) within the Larpery app. By giving the LLM new
 capabilities and domain-specific knowledge, skills reduce the need for
 repetitive prompt instructions, and eliminate the barriers for LLMs to discover
 and integrate new tools dynamically.
@@ -47,7 +47,7 @@ Python scripts or CLI tools, on-device LLMs operate within a sandboxed mobile
 environment. They cannot easily execute arbitrary system commands or local
 scripts due to security and resource constraints.
 
-To overcome this, AI Edge Gallery adapts by focusing on two primary execution
+To overcome this, Larpery adapts by focusing on two primary execution
 paths:
 
 1. **JavaScript Skills**: Running logic inside a lightweight, hidden webview,
@@ -111,14 +111,14 @@ loaded into the model's context to guide its behavior.
 ## JavaScript (JS) Skills
 
 Because Python is often unsuitable for on-device LLMs within mobile
-applications, the AI Edge Gallery uses JavaScript-based scripts housed in HTML
+applications, the Larpery uses JavaScript-based scripts housed in HTML
 files to execute custom logic.
 
 ### How JS Skills Work
 
 JS skills execute logic by loading an HTML file into a hidden webview. The app
 calls your skill's logic through a globally exposed asynchronous function named
-`ai_edge_gallery_get_result` that must be attached to the `window` object.
+`larpery_get_result` that must be attached to the `window` object.
 
 ### Step-by-Step: Creating a Full JS Skill
 
@@ -167,7 +167,7 @@ Call the `run_js` tool with the following exact parameters:
 **Step 3: Create the `index.html` entry point**
 
 Embed your JavaScript logic inside `scripts/index.html`. You must define an
-asynchronous function `ai_edge_gallery_get_result` and expose it on `window`.
+asynchronous function `larpery_get_result` and expose it on `window`.
 This function receives a single argument, `data`, which is a stringified JSON
 string passed from the app containing the parameters from the LLM, as described
 in the `SKILL.md` instructions. Inside this function, you must parse this
@@ -182,7 +182,7 @@ field on failure.
 
 <body>
     <script>
-        window['ai_edge_gallery_get_result'] = async (data) => {
+        window['larpery_get_result'] = async (data) => {
             try {
                 const jsonData = JSON.parse(data);
                 const processedData = await yourImplementation(jsonData.text);
@@ -226,7 +226,7 @@ To return an image to the chat, assign a base64 encoded string to the
 **Example:**
 
 ```javascript
-window['ai_edge_gallery_get_result'] = async (data) => {
+window['larpery_get_result'] = async (data) => {
     try {
         return JSON.stringify({
             result: "Image generated.",
@@ -251,7 +251,7 @@ specify a `url` (either absolute or relative to an `assets` folder) and an
 **Example:**
 
 ```javascript
-window['ai_edge_gallery_get_result'] = async (data) => {
+window['larpery_get_result'] = async (data) => {
     try {
         return JSON.stringify({
             result: "Here is the interactive view.",
@@ -291,7 +291,7 @@ my-interactive-skill/
 ### Passing Secrets
 
 If your JS script requires an API key or token, do not pass it through the LLM
-prompt. Instead, the AI Edge Gallery app provides a secure mechanism: it will
+prompt. Instead, the Larpery app provides a secure mechanism: it will
 display a native dialog to the user to input the required secret when the JS
 skill is called, which is then passed directly to your script.
 
@@ -315,7 +315,7 @@ metadata:
 **Example `index.html` snippet:**
 
 ```javascript
-window['ai_edge_gallery_get_result'] = async (data, secret) => {
+window['larpery_get_result'] = async (data, secret) => {
     try {
         const jsonData = JSON.parse(data);
         // Use the secret variable to authenticate your API call
@@ -433,7 +433,7 @@ to the app by using the skill url.
 >
 > A tip if you want to use GitHub Pages to serve your skills:
 > By default, GitHub Pages uses Jekyll to process files, which can automatically
-> convert .md files into .html. Because the AI Edge Gallery app requires access
+> convert .md files into .html. Because the Larpery app requires access
 > to the raw SKILL.md file to parse instructions, you must disable this
 > behavior:
 >
@@ -470,7 +470,7 @@ You can load skills directly from your Android device's file system.
 
 We've created a dedicated **GitHub Discussions** category for users to showcase
 their skills. Follow these steps to share your custom skills with the global
-AI Edge Gallery community:
+Larpery community:
 
 1. Visit [Skills Discussion Category](https://github.com/google-ai-edge/gallery/discussions/categories/skills)
 

@@ -24,7 +24,7 @@ async function digestMessage(message) {
   return {result: hashHex};
 }
 
-window['ai_edge_gallery_get_result'] = async (data) => {
+window['larpery_get_result'] = async (data) => {
   try {
     const jsonData = JSON.parse(data);
     return JSON.stringify(await digestMessage(jsonData['text']));

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-window['ai_edge_gallery_get_result'] = async (dataStr) => {
+window['larpery_get_result'] = async (dataStr) => {
   try {
     // Points the app directly to your local UI!
     const fullUrl = `ui.html?v=${Date.now()}`;

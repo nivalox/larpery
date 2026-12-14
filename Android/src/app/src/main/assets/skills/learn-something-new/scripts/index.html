@@ -27,7 +27,7 @@
     <div id="qrcode-container" style="display: none"></div>
     <canvas id="card-canvas" style="display: none"></canvas>
     <script>
-      window["ai_edge_gallery_get_result"] = async function (data, secret) {
+      window["larpery_get_result"] = async function (data, secret) {
         console.log("[learn-something-new] Script started with data payload:", data);
         try {
           // Ensure fonts are loaded before measuring/drawing text
@@ -202,7 +202,7 @@
             ctx.drawImage(qrCanvas, 830, 820, 140, 140);
           }
 
-          // Draw AI Edge Gallery Logo
+          // Draw Larpery Logo
           const logoImg = new Image();
           logoImg.src = "../assets/galleryLogo.svg";
 
@@ -222,7 +222,7 @@
 
           ctx.fillStyle = "#2D3436";
           ctx.font = 'bold 36px "Google Sans", sans-serif';
-          ctx.fillText("Google AI Edge Gallery", 200, footerY);
+          ctx.fillText("Larpery", 200, footerY);
           ctx.fillStyle = "#B2BEC3";
           ctx.font = '28px "Google Sans", sans-serif';
           ctx.fillText("Scan to download the app", 200, footerY + 40);

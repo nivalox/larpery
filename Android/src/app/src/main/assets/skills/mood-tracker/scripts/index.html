@@ -68,7 +68,7 @@ limitations under the License.
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     }
 
-    window['ai_edge_gallery_get_result'] = async (dataStr) => {
+    window['larpery_get_result'] = async (dataStr) => {
       try {
         const input = JSON.parse(dataStr);
         const action = input.action;

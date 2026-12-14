@@ -20,7 +20,7 @@ limitations under the License.
 <html lang="en">
   <body>
     <script>
-      window["ai_edge_gallery_get_result"] = async (data, secret) => {
+      window["larpery_get_result"] = async (data, secret) => {
         try {
           const jsonData = JSON.parse(data);
 
@@ -119,7 +119,7 @@ limitations under the License.
             energy: "original",
             duration: 240,
           });
-          const result = await window["ai_edge_gallery_get_result"](mockLLMPayload);
+          const result = await window["larpery_get_result"](mockLLMPayload);
           output.textContent = result;
         } catch (e) {
           output.textContent = `Crash Error: ${e.message}`;

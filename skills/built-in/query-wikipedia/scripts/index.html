@@ -126,7 +126,7 @@ limitations under the License.
         }
         return { title: title, result: finalResult };
       }
-      window["ai_edge_gallery_get_result"] = async (data) => {
+      window["larpery_get_result"] = async (data) => {
         try {
           const jsonData = JSON.parse(data);
           if (!jsonData.topic) return JSON.stringify({ error: "No topic provided to search." });

@@ -17,7 +17,7 @@ limitations under the License.
 -->
 
 <script>
-  window["ai_edge_gallery_get_result"] = async (data, secret) => {
+  window["larpery_get_result"] = async (data, secret) => {
     const apiKey = secret || "YOUR_API_KEY_HERE";
     try {
       const response = await fetch("https://soundtracks.loudly.com/api/ai/genres", {

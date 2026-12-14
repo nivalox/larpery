@@ -1,31 +1,12 @@
-# Google AI Edge Gallery ✨
+# Larpery ✨
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/google-ai-edge/gallery)](https://github.com/google-ai-edge/gallery/releases)
 
-**Explore, Experience, and Evaluate the Future of On-Device Generative AI with Google AI Edge.**
+**Explore, experience, and evaluate on-device generative AI, built on Google AI Edge.**
 
-AI Edge Gallery is the premier destination for running the world's most powerful open-source Large Language Models (LLMs) on your mobile device. Experience high-performance Generative AI directly on your hardware—fully offline, private, and lightning-fast.
+Larpery runs open-source Large Language Models (LLMs) directly on your Android device, fully offline and private.
 
-**Now Featuring: [MedGemma 2](https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/) and [DecisionLab](https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/)**
-
-| **Install the app today from Google Play** | **Install the app today from App Store** | **Download for macOS** |
-| :--- | :--- | :--- |
-| <a href='https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery'><img alt='Get it on Google Play' height="120" src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'/></a> | <a href="https://apps.apple.com/us/app/google-ai-edge-gallery/id6749645337?itscg=30200&itsct=apps_box_badge&mttnsubad=6749645337" style="display: inline-block;"> <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1771977600" alt="Download on the App Store" style="width: 244px; height: 88px; vertical-align: middle; object-fit: contain;" /></a> | <a href="https://dl.google.com/google-ai-edge-gallery/macos/dmg/GoogleAIEdgeGallery-0.1.0.dmg"><img alt='Download for macOS' width="257" height="97" src="https://github.com/user-attachments/assets/29c70795-93b3-4e8b-8752-0cad4e413182" /></a> |
-
-For users without Google Play access, install the apk from the [**latest release**](https://github.com/google-ai-edge/gallery/releases/latest/)
-
-
-## App Preview
-
-<img width="480" alt="01" src="https://github.com/user-attachments/assets/a636ecb9-cb78-4366-98b4-812f612e89ac" />
-<img width="480" alt="02" src="https://github.com/user-attachments/assets/15d2cc64-2455-4bc2-893f-e645cea8b3f2" />
-<img width="480" alt="03" src="https://github.com/user-attachments/assets/969b85a5-2d40-4836-a462-1a774e220fe1" />
-<img width="480" alt="04" src="https://github.com/user-attachments/assets/6dff5767-cd01-49f2-8e76-06b5585148a4" />
-<img width="480" alt="05" src="https://github.com/user-attachments/assets/b9b7c929-6190-487c-82d6-85739b5ffd6c" />
-<img width="480" alt="06" src="https://github.com/user-attachments/assets/93caccf5-64d5-4ca5-86bc-031b67658d05" />
-<img width="480" alt="07" src="https://github.com/user-attachments/assets/0e069f29-b2f1-47c2-854a-39e5c7654781" />
-<img width="480" alt="08" src="https://github.com/user-attachments/assets/4cc47bae-df50-4269-8e73-da98c0b75183" />
+> Larpery is a fork of [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery), licensed under Apache 2.0.
 
 ## ✨ Core Features
 
@@ -57,13 +38,10 @@ For users without Google Play access, install the apk from the [**latest release
 
 * **100% On-Device Privacy**: All model inferences happen directly on your device hardware. No internet is required, ensuring total privacy for your prompts, images, and sensitive data.
 
-## 🏁 Get Started in Minutes!
+## 🏁 Get Started
 
-1. **Check OS Requirement**: Android 12 and up, and iOS 17 and up.
-2.  **Download the App:**
-    - Install the app from [Google Play](https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery) or [App Store](https://apps.apple.com/us/app/google-ai-edge-gallery/id6749645337).
-    - For users without Google Play access: install the apk from the [**latest release**](https://github.com/google-ai-edge/gallery/releases/latest/)
-3.  **Install & Explore:** For detailed installation instructions (including for corporate devices) and a full user guide, head over to our [**Project Wiki**](https://github.com/google-ai-edge/gallery/wiki)!
+1. **Check OS requirement**: Android 12 (API 31) and up.
+2. **Build from source**: follow the [development notes](DEVELOPMENT.md) to set up HuggingFace auth and build with Android Studio or `./gradlew assembleDebug` from `Android/src`.
 
 ## 🛠️ Technology Highlights
 
@@ -77,11 +55,7 @@ Check out the [development notes](DEVELOPMENT.md) for instructions about how to 
 
 ## 🤝 Feedback
 
-This is an **experimental Beta release**, and your input is crucial!
-
-*   🐞 **Found a bug?** [Report it here!](https://github.com/google-ai-edge/gallery/issues/new?assignees=&labels=bug&template=bug_report.md&title=%5BBUG%5D)
-*   💡 **Have an idea?** [Suggest a feature!](https://github.com/google-ai-edge/gallery/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=%5BFEATURE%5D)
-*   📣 **Have more feedback?** Join [User Research!](https://userresearch.google.com/?ref=UXRUGWM2226423)
+Found a bug or have an idea? Open an issue in this repository using the templates in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE).
 
 ## 📄 License
 
@@ -89,7 +63,6 @@ Licensed under the Apache License, Version 2.0. See the [LICENSE](LICENSE) file 
 
 ## 🔗 Useful Links
 
-*   [**Project Wiki (Detailed Guides)**](https://github.com/google-ai-edge/gallery/wiki)
 *   [Hugging Face LiteRT Community](https://huggingface.co/litert-community)
 *   [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM)
 *   [Google AI Edge Documentation](https://ai.google.dev/edge)

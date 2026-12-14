@@ -3,14 +3,14 @@ To build specialized agents that go beyond our provided demos, you can fine-tune
 
 ## Clone the Repository
 ```shell
-git clone git@github.com:google-ai-edge/gallery.git
+git clone git@github.com:<your-username>/larpery.git
 ```
 
 This will create a local copy of the repository.
 
 ## Define Your Action Type 
 
-In [Actions.kt](Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/mobileactions/Actions.kt), add a new entry to the `ActionType` enum and create a class that extends `Action` to define your specific function name, icon, and parameters.
+In [Actions.kt](Android/src/app/src/main/java/com/larpery/app/customtasks/mobileactions/Actions.kt), add a new entry to the `ActionType` enum and create a class that extends `Action` to define your specific function name, icon, and parameters.
 
 ```kotlin
 enum class ActionType {
@@ -30,7 +30,7 @@ class NewCustomAction(val param: String) : Action(
 
 ## Add Your Tool Definition
 
-In [MobileActionsTools.kt](Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/mobileactions/MobileActionsTools.kt), create a new function annotated with `@Tool` and `@ToolParam`. This function should call the `onFunctionCalled` callback to pass the specific action to your app logic.
+In [MobileActionsTools.kt](Android/src/app/src/main/java/com/larpery/app/customtasks/mobileactions/MobileActionsTools.kt), create a new function annotated with `@Tool` and `@ToolParam`. This function should call the `onFunctionCalled` callback to pass the specific action to your app logic.
 
 ```kotlin
 class MobileActionsTools(val onFunctionCalled: (Action) -> Unit): Toolset {
@@ -49,7 +49,7 @@ class MobileActionsTools(val onFunctionCalled: (Action) -> Unit): Toolset {
 
 ## Implement Your Action Logic 
 
-Update the `performAction` method in [MobileActionsViewModel.kt](Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/mobileactions/MobileActionsViewModel.kt) to handle your new action type. This is where you implement the actual Android logic, such as using the `CameraManager` or starting a new `Intent`.
+Update the `performAction` method in [MobileActionsViewModel.kt](Android/src/app/src/main/java/com/larpery/app/customtasks/mobileactions/MobileActionsViewModel.kt) to handle your new action type. This is where you implement the actual Android logic, such as using the `CameraManager` or starting a new `Intent`.
 
 ```kotlin
 fun performAction(action: Action, context: Context): String {
@@ -68,7 +68,7 @@ private fun handleNewCustomAction(context: Context, param: String): String {
 
 ## Update the System Prompt (Optional) 
 
-If your function requires specific context like the current time or device state, update the `getSystemPrompt()` function in [MobileActionsTask.kt](Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/mobileactions/MobileActionsTask.kt) to ensure the model has the information it needs.
+If your function requires specific context like the current time or device state, update the `getSystemPrompt()` function in [MobileActionsTask.kt](Android/src/app/src/main/java/com/larpery/app/customtasks/mobileactions/MobileActionsTask.kt) to ensure the model has the information it needs.
 
 ## Build and Install 
 
@@ -79,4 +79,4 @@ cd gallery/Android/src/
 ./gradlew installDebug
 ```
 
-Gradle will take care of downloading dependencies, compiling the code, and deploying the APK. Once finished, you should see "Edge Gallery" appearing in your app drawer!
+Gradle will take care of downloading dependencies, compiling the code, and deploying the APK. Once finished, you should see "Larpery" appearing in your app drawer!
